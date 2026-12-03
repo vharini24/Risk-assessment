@@ -135,24 +135,23 @@ Record the following information:
 
 ---
 
-# PART D — COMPARE THE EVENTS
+## PART D — COMPARE THE EVENTS
 
-## Step 7: Prepare the Audit Comparison
-
-Compare the two CloudTrail events.
+### Step 7: Prepare the Audit Comparison
 
 | Parameter | Event 1 | Event 2 |
 |---|---|---|
-| Event Time | __________ | __________ |
-| User Name | __________ | __________ |
-| Event Name | CreateBucket | AutomatedDefaultVpcCreation |
+| Event Time | December 02, 2026, 09:18:36 (UTC+05:30) | October 31, 2026, 10:38:04 (UTC+05:30) |
+| User Name | root | root |
+| Event Name | CreateBucket | CreateSecurityGroup |
 | Event Source | s3.amazonaws.com | ec2.amazonaws.com |
-| AWS Region | __________ | __________ |
-| Read-only | __________ | __________ |
-| Error Code | __________ | __________ |
-| Activity | S3 bucket creation | Automated VPC creation |
+| AWS Region | ap-south-1 | ap-south-1 |
+| Read-only | false | false |
+| Error Code | - | - |
+| Activity | S3 bucket creation | Security group creation |
 
 ---
+
 
 # PART E — SECURITY AUDIT ANALYSIS
 
@@ -175,28 +174,19 @@ In which AWS Region did the activity occur?
 ### RESULT?
 Was the operation successful or did it generate an error?
 
-## Step 9: Prepare the Final Audit Table
-
-Prepare a final table based on the CloudTrail event observations.
+### Step 9: Prepare the Final Audit Table
 
 | Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
 |---|---|---|---|---|---|---|---|
-| __________ | __________ | CreateBucket | Amazon S3 | __________ | __________ | __________ | S3 bucket creation |
-| __________ | __________ | CreateSecurityGroup | Amazon EC2 | __________ | __________ | __________ | Automated VPC creation |
+| Dec 02, 2026, 09:18:36 | root | CreateBucket | Amazon S3 | ap-south-1 | false | Success | S3 bucket creation |
+| Oct 31, 2026, 10:38:04 | root | CreateSecurityGroup | Amazon EC2 | ap-south-1 | false | Success | Security group creation |
 
----
-
-# PART F — SCREENSHOTS TO SUBMIT
-
-Capture the following screenshots as evidence of the experiment:
-
-1. AWS CloudTrail Dashboard
-2. CloudTrail Event History
-3. CreateBucket Event Details
-4. Second CloudTrail Event Details
-5. Final Audit/Observation Table
-
----
+**Observation:**
+- Both events were performed by the root user.
+- Both events occurred in the AWS Mumbai Region (`ap-south-1`).
+- Both events are write operations (`Read-only: false`).
+- No error code was recorded for either event.
+- The first event represents S3 bucket creation, while the second represents EC2 security group creation.
 
 # RESULT
 
